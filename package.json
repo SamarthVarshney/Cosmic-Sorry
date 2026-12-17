@@ -1,0 +1,24 @@
+{
+  "name": "cosmic-love-117-languages",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A luminous 3D crescent moon floating in front of a moving multi-colored galaxy, woven from \"I love you\" in 117 languages.",
+  "author": "arupb4531",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview",
+    "render": "node render.mjs",
+    "stills": "node render.mjs --stills 2,7,14,22,28,34"
+  },
+  "dependencies": {
+    "@fontsource/space-grotesk": "^5.0.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.0.0",
+    "vite": "^6.0.0"
+  }
+}
