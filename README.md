@@ -1,5 +1,7 @@
 # Cosmic Love · Moon & Galaxy of 117 Languages
 
+**Live Site:** [https://cosmic-love-navy.vercel.app](https://cosmic-love-navy.vercel.app)
+
 An interactive 3D WebGL experience built with **Three.js**, **custom GLSL shaders**, and **Vite**. It weaves **"I love you"** in **117 world languages** into **23,400** individually oriented 3D text quads forming a luminous crescent moon floating in front of a spinning, multi-colored four-arm spiral galaxy.
 
 ---
