@@ -8,7 +8,9 @@ A heart-shaped nebula made from 23,400 phrases. Each of the 117 language entries
 
 ## Explore
 
-Drag to orbit and scroll or pinch to zoom. Select any strand to read a phrase, or open **Languages** to search by name or text. **Explore nebula** starts a 35-second tour. **Back to overview** or Esc returns to the full heart.
+The 35-second intro gathers the phrases into a heart, lights the center, opens the nebula and highlights five languages before the final message. Use **skip intro** to explore immediately or **replay** to see the sequence again.
+
+Drag to orbit and scroll or pinch to zoom. Select a phrase to read it or use the search bar to find a language or phrase. **overview** or Esc returns to the full heart.
 
 Press / to search, + or − to zoom, Space to pause motion and F for fullscreen. The opening view respects reduced motion settings.
 
@@ -32,4 +34,4 @@ The opening message is in [index.html](index.html). The [language list](src/cosm
 
 The scene uses Three.js, a shared texture atlas and instanced geometry. The [geometry generator](src/cosmic/graphics/cosmicGeometry.ts) defines the colors, contours and number of copies. A canvas fallback preserves the text and camera controls on devices without WebGL 2.
 
-Adapted from [Cosmic Love by arupb4531](https://github.com/arupb4531/Cosmic-Love) under the [MIT license](LICENSE). Cormorant Garamond, Space Grotesk and Noto fonts are bundled via Fontsource under the SIL Open Font License.
+Adapted from [Cosmic Love by arupb4531](https://github.com/arupb4531/Cosmic-Love) under the [MIT license](LICENSE). Cormorant Garamond, Space Grotesk, JetBrains Mono and Noto fonts are bundled via Fontsource under the SIL Open Font License.

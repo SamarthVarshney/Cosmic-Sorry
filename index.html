@@ -3,45 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#04030a">
+  <meta name="theme-color" content="#030308">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="I am sorry my Sweetheart. A heart-shaped nebula woven from 23,400 phrases in 117 languages.">
   <title>Cosmic Sorry · I am sorry my Sweetheart</title>
   <link rel="icon" href="./star.svg">
 </head>
 <body>
-  <main>
+  <main class="viewport">
     <canvas id="gl" aria-label="A heart-shaped nebula woven from apologies. Drag to orbit, scroll or pinch to zoom, and select a phrase to read it."></canvas>
-    <header>
-      <div class="brand"><img alt="" src="./star.svg">Cosmic Sorry</div>
-      <nav aria-label="View options">
-        <button id="languages" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Languages</button>
-        <button id="pause" title="Pause motion" aria-label="Pause motion"><svg viewBox="0 0 24 24"><path class="pause" d="M9 6v12M15 6v12" stroke-width="3"/><path class="play" d="M8 5l11 7-11 7Z" fill="currentColor"/></svg></button>
-        <button id="fs" title="Fullscreen (F)" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
-      </nav>
-    </header>
-    <section id="message" aria-live="polite">
-      <div class="ornament"><svg viewBox="0 0 32 32"><path d="M16 3C12-2 2 1 2 10c0 8 8 11 14 18 6-7 14-10 14-18 0-9-10-12-14-7Z"/></svg></div>
-      <h1>I am sorry <em>my Sweetheart</em></h1>
-      <div id="translation" hidden><p id="native" dir="auto"></p><span id="lang"></span></div>
-    </section>
-    <footer>
-      <div id="stats"><span>23,400 phrases</span><i></i><span>117 languages</span></div>
-      <button id="explore">
-        <svg viewBox="0 0 24 24"><path d="M10 3C9 10 8 11 2 12c6 1 7 2 8 9 1-7 2-8 8-9-6-1-7-2-8-9ZM19 2v6m-3-3h6m-3 11v4m-2-2h4"/></svg>
-        <span>Explore nebula</span>
-      </button>
-      <nav class="zoom" aria-label="Zoom controls">
-        <button id="minus" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-        <button id="home" title="Reset view (Esc)" aria-label="Reset view"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button>
-        <button id="plus" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
-      </nav>
-    </footer>
+    <div aria-hidden="true">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+    </div>
+    <div class="hud-top">
+      <div class="brand-stack">
+        <header class="brand-header">
+          <img alt="" src="./star.svg" class="brand-logo">
+          <div class="brand-text">
+            <h1 class="brand-title">Cosmic Sorry</h1>
+            <p class="brand-sub">I am sorry my Sweetheart</p>
+          </div>
+        </header>
+        <div class="explore" id="explore" hidden>
+          <div class="search">
+            <svg class="ico" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg>
+            <input id="q" type="search" placeholder="search a language… tamil, hindi" aria-label="Search by language or phrase" autocomplete="off" spellcheck="false" aria-controls="results">
+            <button id="clear" class="clear-btn" aria-label="Clear search and return to overview" hidden>✕</button>
+            <div class="results" id="results" hidden></div>
+          </div>
+          <p class="hint" id="hint">click any phrase · drag to orbit · scroll to zoom · esc = overview</p>
+        </div>
+      </div>
+      <nav class="chips" id="chips" aria-label="Animation phases"></nav>
+      <div class="controls">
+        <button id="skip">skip intro ⏭</button>
+        <button id="overview">overview</button>
+        <button id="replay">↺ replay</button>
+        <button id="fs" title="Fullscreen (F)">⤢ fullscreen</button>
+        <button id="pause" title="Pause motion" aria-label="Pause motion">Ⅱ</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat big"><span id="sent">0</span><small>phrases woven</small></div>
+      <div class="stat"><span id="langs">0</span><small>languages</small></div>
+    </div>
+    <div id="focus" aria-hidden="true"><span dir="auto" id="focusText"></span></div>
+    <div class="spot" id="spot" aria-live="polite" hidden>
+      <div class="spot-k">now reading</div>
+      <div class="spot-lang" id="lang"></div>
+      <div class="spot-native" id="native" dir="auto"></div>
+      <div class="spot-mean">= “I am sorry my Sweetheart”</div>
+    </div>
+    <div class="quote" id="quote">I am sorry<br>my Sweetheart</div>
+    <div class="track" aria-hidden="true"><div class="fill" id="progress"></div></div>
+    <div class="timer" id="timer">00:00</div>
     <p id="loading" role="status">Weaving the nebula…</p>
-    <dialog aria-labelledby="list-title">
-      <div class="row"><h2 id="list-title">117 languages</h2><button aria-label="Close" id="close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-      <input type="search" id="q" autocomplete="off" placeholder="Search by language or phrase" aria-label="Search by language or phrase" autofocus>
-      <div id="results"></div>
-    </dialog>
   </main>
   <script type="module" src="./src/main.js"></script>
 </body>

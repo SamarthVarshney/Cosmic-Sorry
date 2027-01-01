@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^6.0.2",
+    "@fontsource/jetbrains-mono": "^6.0.2",
     "@fontsource/noto-sans-arabic": "^6.0.1",
     "@fontsource/noto-sans-armenian": "^6.0.1",
     "@fontsource/noto-sans-bengali": "^6.0.1",

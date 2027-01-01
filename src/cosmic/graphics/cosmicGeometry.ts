@@ -72,7 +72,9 @@ export function weave(entries: PhraseAtlasEntry[]) {
     const scale = (diffuse ? 3 + rng()**6 * 11 : 2.3 + rng()**3 * 4.5)
     const height = scale * Math.min(1.45, 9/entry.aspect)
     const alpha = diffuse ? .16+rng(.6) : .16+rng(.38)
-    words.push({p, dir, color, entry, height, alpha})
+    // One of the outer diffuse strands continues to orbit the heart.
+    const orbit = i % 9 === 0
+    words.push({p, dir, color, entry, height, alpha, orbit})
     if (i % 13 === 0) dust.push({p, color, size:75+rng(170), alpha:.017, flare:0})
   }
 
