@@ -1,5 +1,5 @@
 // Renders the reel to MP4 (1080x1920, 30fps) by stepping the page frame by frame.
-//   node render.mjs                      -> out/cosmic-love-117-languages.mp4
+//   node render.mjs                      -> out/cosmic-sorry.mp4
 //   node render.mjs --stills 2,7,14,22,28,34 -> out/still_<t>.png
 import { createServer } from "vite";
 import puppeteer from "puppeteer-core";
@@ -47,7 +47,7 @@ if (stillsArg) {
 } else {
   const duration = await page.evaluate(() => window.DURATION);
   const total = Math.round(duration * FPS);
-  const outFile = `${OUT}/cosmic-love-117-languages.mp4`;
+  const outFile = `${OUT}/cosmic-sorry.mp4`;
   const ff = spawn("ffmpeg", [
     "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
     "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",

@@ -1,84 +1,78 @@
-import { LANGUAGES } from './cosmic/data/languages';
+import { LANGUAGES } from "./cosmic/data/languages"
 
-const $ = (id) => document.getElementById(id);
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const pad = (s, n) => (s.length >= n ? s.slice(0, n) : s + ' '.repeat(n - s.length));
-
-let LOG = [];
-export function buildLog(spots, spotStart, spotDur, finalAt) {
-  const L = [
-    [0.05, `<span class="d">▸</span> loading noto scripts ············· <span class="ok">ok</span>`],
-    [0.3, `<span class="d">▸</span> packing glyph atlas 4096² ········· <span class="ok">ok</span>`],
-  ];
-
-  const t0 = 0.55;
-  const t1 = 5.4;
-  LANGUAGES.forEach((l, i) => {
-    const t = t0 + ((t1 - t0) * i) / LANGUAGES.length;
-    L.push([t, `<span class="ok">+</span> ${esc(pad(l.name.toLowerCase(), 16))} <span class="n">${esc(l.phrase)}</span>`]);
-  });
-
-  L.push([1.8, `<span class="m">moon</span>   illuminating 5,400 lunar words`]);
-  L.push([3.4, `<span class="k">core</span>   igniting galactic heart behind moon`]);
-  L.push([6.0, `<span class="k">galaxy</span> unfurling 4 multi-color spiral arms`]);
-  L.push([11.5, `<span class="d">▸</span> parallax · moon crest → spiral depth`]);
-  L.push([17.0, `<span class="d">▸</span> orbit · cosmic silhouette + core`]);
-
-  spots.forEach((s, i) => {
-    L.push([spotStart + i * spotDur, `<span class="k">read</span>   ${esc(pad(s.name.toLowerCase(), 10))} → <span class="n">${esc(s.phrase)}</span>`]);
-  });
-
-  L.push([finalAt, `<span class="ok">✓</span> 23,400 phrases · 117 languages · moon &amp; galaxy`]);
-  L.push([finalAt + 0.9, `<span class="m">love</span>   shining across every sky`]);
-  LOG = L.sort((a, b) => a[0] - b[0]);
+export const el = id => document.getElementById(id)
+export function displayLanguage(language) {
+  document.body.classList.toggle('reading', !!language)
+  document.querySelector('h1').hidden = !!language
+  el('translation').hidden = !language
+  if (language) {
+    el('lang').textContent = language.name
+    el('native').style.fontFamily = language.fontFamily
+    el('native').textContent = language.phrase
+  }
 }
 
-const VISIBLE_LINES = 9;
-let lastLogKey = '';
-
-export function updateUI(t, snap, duration, extra) {
-  $('sent').textContent = snap.sentenceCount.toLocaleString('en-US');
-  $('langs').textContent = String(snap.languageCount);
-
-  const chips = [...document.querySelectorAll('#chips span')];
-  let cur = -1;
-  chips.forEach((c, i) => {
-    const on = t >= parseFloat(c.dataset.from);
-    c.classList.toggle('on', on);
-    if (on) cur = i;
-  });
-  chips.forEach((c, i) => c.classList.toggle('now', i === cur));
-
-  const s = Math.floor(Math.min(t, duration));
-  $('timer').textContent = `00:${String(s).padStart(2, '0')}`;
-  $('progress').style.width = `${Math.min(100, (t / duration) * 100)}%`;
-
-  const q = extra.quote;
-  $('quote').style.opacity = q.toFixed(3);
-  $('quote').style.transform = `translateY(${(1 - q) * 10}px)`;
-
-  const spot = $('spot');
-  if (extra.spot && extra.spot.alpha > 0.001) {
-    if ($('spotLang').textContent !== extra.spot.name) {
-      $('spotLang').textContent = extra.spot.name;
-      $('spotNative').textContent = extra.spot.phrase;
-      $('spotNative').style.fontFamily = extra.spot.fontFamily;
-      $('spotNative').dir = extra.spot.rtl ? 'rtl' : 'ltr';
+export function setupUI({read, reset, explore, zoom, pause}) {
+  const dialog = document.querySelector('dialog')
+  const results = el('results')
+  const q = el('q')
+  const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  function filter() {
+    const text = fold(q.value.trim())
+    results.replaceChildren()
+    for (const language of LANGUAGES) {
+      if (!fold(language.name).includes(text) && !fold(language.phrase).includes(text)) continue
+      const button = document.createElement('button')
+      const label = document.createElement('small')
+      label.textContent = language.name
+      const phrase = document.createElement('span')
+      phrase.dir = 'auto'
+      phrase.style.fontFamily = language.fontFamily
+      phrase.textContent = language.phrase
+      button.append(label, phrase)
+      button.onclick = () => { dialog.close(); read(language) }
+      results.append(button)
     }
-    spot.style.opacity = extra.spot.alpha.toFixed(3);
-    spot.style.transform = `translateY(${(1 - extra.spot.alpha) * 12}px)`;
-  } else {
-    spot.style.opacity = '0';
+    if (!results.children.length) results.textContent = 'No matching languages'
+    results.scrollTop = 0
   }
-
-  let n = 0;
-  while (n < LOG.length && LOG[n][0] <= t) n++;
-  const blink = Math.floor(t * 2) % 2 === 0;
-  const key = `${n}:${blink}`;
-  if (key !== lastLogKey) {
-    lastLogKey = key;
-    const lines = LOG.slice(Math.max(0, n - VISIBLE_LINES), n).map((l) => `<div>${l[1]}</div>`);
-    lines.push(`<div><span class="d">›</span>${blink ? '<span class="caret"></span>' : ''}</div>`);
-    $('log').innerHTML = lines.join('');
+  el('languages').onclick = () => {
+    q.value = ''
+    filter()
+    dialog.showModal()
   }
+  el('close').onclick = () => dialog.close()
+  dialog.onclick = e => {
+    const box = dialog.getBoundingClientRect()
+    if (e.clientX < box.left || e.clientX > box.right ||
+        e.clientY < box.top || e.clientY > box.bottom) dialog.close()
+  }
+  q.oninput = filter
+  q.onkeydown = e => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      results.querySelector('button')?.click()
+    }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      results.querySelector('button')?.focus()
+    }
+  }
+  el('fs').hidden = !document.fullscreenEnabled
+  el('fs').onclick = () => document.fullscreenElement
+    ? document.exitFullscreen() : document.documentElement.requestFullscreen()
+  el('pause').onclick = pause
+  el('explore').onclick = explore
+  el('plus').onclick = () => zoom(.7)
+  el('minus').onclick = () => zoom(1.4)
+  el('home').onclick = reset
+  window.addEventListener('keydown', e => {
+    if (dialog.open || e.altKey || e.metaKey || e.ctrlKey) return
+    if (e.key === 'Escape') reset()
+    if (e.key === 'f') el('fs').click()
+    if (e.key === '/') { e.preventDefault(); el('languages').click() }
+    if (e.key === '+' || e.key === '=') zoom(.7)
+    if (e.key === '-') zoom(1.4)
+    if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); pause() }
+  })
 }

@@ -1,0 +1,155 @@
+@import "@fontsource/noto-sans-arabic/arabic-500.css";
+@import "@fontsource/noto-sans-armenian/armenian-500.css";
+@import "@fontsource/noto-sans-bengali/bengali-500.css";
+@import "@fontsource/noto-sans-devanagari/devanagari-500.css";
+@import "@fontsource/noto-sans-ethiopic/ethiopic-500.css";
+@import "@fontsource/noto-sans-georgian/georgian-500.css";
+@import "@fontsource/noto-sans-gujarati/gujarati-500.css";
+@import "@fontsource/noto-sans-gurmukhi/gurmukhi-500.css";
+@import "@fontsource/noto-sans-hebrew/hebrew-500.css";
+@import "@fontsource/noto-sans-kannada/kannada-500.css";
+@import "@fontsource/noto-sans-khmer/khmer-500.css";
+@import "@fontsource/noto-sans-lao/lao-500.css";
+@import "@fontsource/noto-sans-malayalam/malayalam-500.css";
+@import "@fontsource/noto-sans-myanmar/myanmar-500.css";
+@import "@fontsource/noto-sans-oriya/oriya-500.css";
+@import "@fontsource/noto-sans-sinhala/sinhala-500.css";
+@import "@fontsource/noto-sans-tamil/tamil-500.css";
+@import "@fontsource/noto-sans-telugu/telugu-500.css";
+@import "@fontsource/noto-sans-thai/thai-500.css";
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-500-normal-1.woff2) format(woff2);
+  unicode-range: U+3054, U+3081, U+3093, U+306d, U+3001, U+3057, U+3044;
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-500-normal-3.woff2) format(woff2);
+  unicode-range: U+4eba;
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-500-normal-6.woff2) format(woff2);
+  unicode-range: U+611b;
+}
+@font-face {
+  font-family: 'Noto Sans KR';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-kr/files/noto-sans-kr-korean-500-normal-1.woff2) format(woff2);
+  unicode-range: U+c0ac;
+}
+@font-face {
+  font-family: 'Noto Sans KR';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-kr/files/noto-sans-kr-korean-500-normal-2.woff2) format(woff2);
+  unicode-range: U+bbf8, U+c548, U+d574, U+b0b4;
+}
+@font-face {
+  font-family: 'Noto Sans KR';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-kr/files/noto-sans-kr-korean-500-normal-4.woff2) format(woff2);
+  unicode-range: U+b791;
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-sc/files/noto-sans-sc-chinese-simplified-500-normal-1.woff2) format(woff2);
+  unicode-range: U+ff0c, U+7684;
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-sc/files/noto-sans-sc-chinese-simplified-500-normal-2.woff2) format(woff2);
+  unicode-range: U+5bf9, U+4e0d;
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-sc/files/noto-sans-sc-chinese-simplified-500-normal-3.woff2) format(woff2);
+  unicode-range: U+8d77, U+7231;
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-sc/files/noto-sans-sc-chinese-simplified-500-normal-5.woff2) format(woff2);
+  unicode-range: U+4eb2;
+}
+@font-face {
+  font-family: 'Noto Sans TC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-tc/files/noto-sans-tc-chinese-traditional-500-normal-1.woff2) format(woff2);
+  unicode-range: U+4e0d, U+ff0c, U+7684;
+}
+@font-face {
+  font-family: 'Noto Sans TC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-tc/files/noto-sans-tc-chinese-traditional-500-normal-2.woff2) format(woff2);
+  unicode-range: U+5c0d, U+8d77, U+611b;
+}
+@font-face {
+  font-family: 'Noto Sans TC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-tc/files/noto-sans-tc-chinese-traditional-500-normal-3.woff2) format(woff2);
+  unicode-range: U+89aa;
+}
+@font-face {
+  font-family: 'Noto Sans TC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-tc/files/noto-sans-tc-chinese-traditional-500-normal-4.woff2) format(woff2);
+  unicode-range: U+4f4f;
+}
+@font-face {
+  font-family: 'Noto Sans TC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-tc/files/noto-sans-tc-chinese-traditional-500-normal-9.woff2) format(woff2);
+  unicode-range: U+5440;
+}
+@font-face {
+  font-family: 'Noto Sans TC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-tc/files/noto-sans-tc-chinese-traditional-500-normal-10.woff2) format(woff2);
+  unicode-range: U+5514;
+}
+@font-face {
+  font-family: 'Noto Sans TC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(@fontsource/noto-sans-tc/files/noto-sans-tc-chinese-traditional-500-normal-13.woff2) format(woff2);
+  unicode-range: U+5605;
+}
